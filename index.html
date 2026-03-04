@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Plant</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(-45deg, #a0e7e5, #b4f8c8, #fbe7c6, #ffaeae);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      padding: 50px;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .plant-container {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      display: inline-block;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 15px;
+      border: none;
+      background: #34d399;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #plant {
+      font-size: 80px;
+      margin: 20px 0;
+      transition: transform 0.3s;
+    }
+    #status {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌱 Virtual Plant</h1>
+
+<div class="plant-container">
+  <div id="plant">🌱</div>
+  <div>
+    <button onclick="waterPlant()">💧 Water</button>
+    <button onclick="sunPlant()">☀️ Sunlight</button>
+    <button onclick="fertilizePlant()">🌿 Fertilize</button>
+  </div>
+  <div id="status">Your plant is healthy!</div>
+</div>
+
+<script>
+let hp = 50; // Plant health points (0-100)
+const plantEl = document.getElementById('plant');
+const statusEl = document.getElementById('status');
+
+function updatePlant() {
+  if (hp >= 80) {
+    plantEl.textContent = '🌳';
+    statusEl.textContent = "Your plant is thriving! 🌳";
+  } else if (hp >= 50) {
+    plantEl.textContent = '🌱';
+    statusEl.textContent = "Your plant is healthy!";
+  } else if (hp >= 20) {
+    plantEl.textContent = '🌿';
+    statusEl.textContent = "Your plant looks a little sad… 🌿";
+  } else {
+    plantEl.textContent = '🥀';
+    statusEl.textContent = "Oh no! Your plant is dying! 🥀";
+  }
+}
+
+function waterPlant() {
+  hp = Math.min(hp + 15, 100);
+  updatePlant();
+}
+
+function sunPlant() {
+  hp = Math.min(hp + 10, 100);
+  updatePlant();
+}
+
+function fertilizePlant() {
+  hp = Math.min(hp + 20, 100);
+  updatePlant();
+}
+
+updatePlant();
+</script>
+
+</body>
+</html>
